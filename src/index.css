@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+    color: #1f2933;
+    background-color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-myriad-specimen {
+  font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Subtle dot-grid paper used on Branding & Hero */
+.bg-dot-paper {
+  background-color: #fcfdfd;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1.35px, transparent 1.35px);
+  background-size: 26px 26px;
+}
+
+/* Subtle TOC ticket dot texture */
+.bg-ticket-dots {
+  background-color: #f8f7f5;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.25) 0.9px, transparent 0.9px);
+  background-size: 14px 14px;
+}
+
+/* Graph paper grid used on Posters section */
+.bg-graph-paper {
+  background-color: #fcfbf6;
+  background-image:
+    linear-gradient(to right, rgba(168, 162, 152, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 162, 152, 0.22) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Horizontal fibrous paper used on Social Media section */
+.bg-fibrous-paper {
+  background-color: #f7f6f2;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.014) 0px,
+      rgba(0, 0, 0, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(rgba(120, 113, 108, 0.06) 1px, transparent 1px);
+  background-size: 100% 6px, 18px 18px;
+}
+
+/* Soft blush polka-dot outer border for Contact section */
+.bg-polka-blush {
+  background-color: #fbeef1;
+  background-image: radial-gradient(rgba(110, 95, 95, 0.65) 3.5px, transparent 3.8px);
+  background-size: 62px 58px;
+}
+
+/* Subtle vertical plank texture behind Experience & Contact transition */
+.bg-wood-light {
+  background-color: #faf9f6;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.025) 0px,
+    rgba(0, 0, 0, 0.025) 1px,
+    transparent 1px,
+    transparent 64px
+  );
+}
+
+@keyframes fadeHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dissolveIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-hero-in {
+  animation: fadeHeroIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-in {
+  animation: dissolveIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-card-in {
+    animation: none;
+  }
+}
